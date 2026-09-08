@@ -54,7 +54,7 @@
           <div class="filter-group">
             <label for="endYear">To year</label>
             <div class="input-row">
-              <input type="number" id="endYear" min="2005" max="2030" value="2025">
+              <input type="number" id="endYear" min="2005" max="2030" value="2026">
             </div>
           </div>
 
@@ -167,31 +167,38 @@
         <h2>About</h2>
       </div>
       <p class="card-subtitle">
-        This project, inspired by <a href="https://csrankings.org" target="_blank" rel="noopener"><strong>csrankings.org</strong></a>,
-        is meant as a simple, transparent explorer for publication activity in quantum computing
-        and quantum information. It aggregates papers from a select list of journals and conferences using
-        the <a href="https://openalex.org" target="_blank" rel="noopener"><strong>OpenAlex</strong></a> API.
+        I built this project as a simple, transparent way to explore publication activity in quantum
+        computing and quantum information. Inspired by
+        <a href="https://csrankings.org" target="_blank" rel="noopener"><strong>csrankings.org</strong></a>,
+        it aggregates papers from selected journals and conferences using
+        <a href="https://openalex.org" target="_blank" rel="noopener"><strong>OpenAlex</strong></a>
+        and DBLP data.
       </p>
 
       <div class="description-block">
         <p>
-          The idea is to give a rough sense of where quantum-related papers are showing up,
-          using a select list of venues and a simple aggregation over authors and institutions.
-          It’s a way to poke at the data, not a ranking of research quality.
+          I use the explorer to get a rough sense of where quantum-related papers are appearing,
+          based on a selected set of venues and simple aggregation over authors and institutions.
+          It is an exploratory view of public metadata, not a ranking of research quality.
         </p>
       </div>
 
       <div class="description-block">
-        <h3>Methodology and Sources</h3>
-        <p>All of the data you see above comes from querying the <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> API
-          for works whose primary source is each venue, over the chosen year range. For TCS conferences/symposia, we first find paper titles or DOIs from
-        DBLP before querying OpenAlex. For all other venues, querying OpenAlex alone seems to be sufficient. Papers from generic, non-quantum venues are then 
-        only kept should they contain one or more keywords from a list of quantum-related words, which can be found in the Github repository for this site. Using the OpenAlex data,
-      we are then able to calculate the total number of publications, "distinct" researchers, and a publications-per-researcher ratio. The tables above are just these aggregates, sorted according
-    to the selected metric. No additional fancy weighting or scoring is occurring behind the scenes. Unfortunately, we are only able to list the 500 institutions with the greatest number of publications
-  before the site begins to slow down.</p>
+        <h3>Methodology and sources</h3>
         <p>
-          Everything is driven automatically by the scripts in the associated repository, and there is no hand-tuning of individual author lists or affiliations.
+          I generate the dataset by querying the <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>
+          API for works whose primary source matches each venue over the selected year range. For
+          theoretical computer science conferences and symposia, I first obtain titles or DOIs from
+          DBLP and then query OpenAlex; for the remaining venues, I query OpenAlex directly. Papers
+          from broad, non-quantum venues are retained only when their titles contain terms from the
+          quantum keyword list in this site's GitHub repository.
+        </p>
+        <p>
+          From this metadata, I calculate publication totals, counts of distinct researchers, and
+          publications per researcher. The tables contain these simple aggregates, sorted by the
+          selected metric, without any additional weighting or scoring. I limit the results to the
+          500 institutions with the most publications so that the explorer remains responsive. The
+          dataset is generated automatically, without hand-tuning individual authors or affiliations.
         </p>
       </div>
 
@@ -218,10 +225,11 @@
           </li>
           <li>
             <strong>The venue list and keyword filter are opinionated.</strong> They reflect my
-            attempt to capture a decent chunk of quantum work, not a
-            complete picture of the field. As a rule of thumb, you should uncheck any venues not associated with your subfield 
-            (e.g. if you're interested in theoretical quantum cryptography, PRL/A/X and others should be unchecked). Failing to do so will lead to an 
-            unnecessary number of false positives. False negatives are also incredibly common, and as such, using the venue filter is far more reliable than the subfield one.
+            attempt to capture a useful portion of quantum research, not a complete picture of the
+            field. I recommend deselecting venues that are not associated with the subfield being
+            examined; for theoretical quantum cryptography, for example, this would usually include
+            PRL, PRA, and PRX. Otherwise, false positives increase substantially. False negatives are
+            also common, so the venue filter is considerably more reliable than the subfield filter.
           </li>
           <li>
             <strong>Numbers are noisy.</strong> Small changes in venue choices, keyword lists,
@@ -241,7 +249,7 @@
         <p>
           The tool is in active development, the scripts may change, and the numbers will move as
           OpenAlex updates its records. There are almost certainly bugs. If something looks
-          wrong, or if you’d like to suggest a venue or improvement, feel free to shoot me an email
+          wrong, or if you’d like to suggest a venue or improvement, feel free to send me an email
           at the address listed on my homepage.
         </p>
       </div>
@@ -249,7 +257,7 @@
 
     <footer class="site-footer">
       <p>
-        Built by <a href="https://benjaminasch.com" target="_blank" rel="noopener"><span class="accent">Benjamin Asch</span></a>. Updated December 2025.
+        Built by <a href="https://benjaminasch.com" target="_blank" rel="noopener"><span class="accent">Benjamin Asch</span></a>. Updated September 2026.
       </p>
     </footer>
   </div>

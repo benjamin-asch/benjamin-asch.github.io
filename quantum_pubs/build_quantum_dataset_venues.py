@@ -279,7 +279,6 @@ QUANTUM_KEYWORDS = [
 
     # ➤ Interactive proofs / entangled provers / nonlocal games
     "mip",
-    "mip*",
     "nonlocal game",
     "nonlocal games",
     "entangled game",

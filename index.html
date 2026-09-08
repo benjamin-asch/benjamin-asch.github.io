@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <title>Benjamin Asch</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Academic website of Benjamin Asch.">
+  <meta name="description" content="Research and selected work by Benjamin Asch, an MSc student at ETH Zürich and UC Berkeley EECS graduate.">
 
   <!-- Fonts: modern serif for headings, clean sans for body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -121,6 +121,11 @@
       .headshot {
         align-self: flex-start;
       }
+      .work-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+      }
     }
 
     /* Links / meta line */
@@ -169,6 +174,54 @@
     /* Sections */
     .section {
       margin-top: 18px;
+    }
+
+    /* Selected work */
+    .work-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid #e0d7cd;
+    }
+    .work-item {
+      padding: 18px 0 20px;
+      border-bottom: 1px solid #e0d7cd;
+    }
+    .work-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 7px;
+    }
+    .work-heading h3 {
+      font-family: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 0;
+      color: #1b171f;
+    }
+    .work-meta {
+      flex: 0 0 auto;
+      color: #7a7580;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .work-item p {
+      color: #4c4753;
+      font-size: 0.92rem;
+      margin-bottom: 9px;
+    }
+    .work-links {
+      font-size: 0.85rem;
+    }
+    .work-links a + a::before {
+      content: "\00b7";
+      color: #c1bab0;
+      display: inline-block;
+      margin: 0 9px 0 6px;
     }
 
     [data-tab-panel] {
@@ -231,9 +284,9 @@
   <div class="page">
     <header class="header">
       <div class="header-main">
-        <h1>Benjamin Asch</h1>
+        <h1>Benjamin Asch Ruiz</h1>
         <p class="tagline">
-          MSc student in Quantum Engineering, ETH Zürich
+          MSc student at ETH Zürich · UC Berkeley EECS
         </p>
         <div class="meta-links">
           <a href="https://arxiv.org/search/?query=Benjamin+Asch&searchtype=all&abstracts=show&order=-announced_date_first&size=50" target="_blank" rel="noopener">arXiv</a>
@@ -246,7 +299,7 @@
         </div>
       </div>
       <div class="headshot">
-        <img src="images/generated_headshot_me.jpeg" alt="Photo of Benjamin Asch">
+        <img src="images/me_img.jpg" alt="Photo of Benjamin Asch(-Ruiz)">
       </div>
     </header>
 
@@ -266,7 +319,7 @@
         data-tab-button="quantumpubs"
         aria-selected="false"
       >
-        Quantum Publication Tool
+        Publication Explorer
       </button>
       <button
         class="tab-button"
@@ -274,7 +327,7 @@
         data-tab-button="misc"
         aria-selected="false"
       >
-        Miscellaneous
+        Personal
       </button>
     </nav>
 
@@ -287,15 +340,14 @@
       >
         <h2>About</h2>
         <p>
-          Hi! I'm a first-year Master's student in Quantum Engineering at ETH Zürich.
-          I'm generally excited by problems in theoretical quantum information and computation 
-          that tell us something about what we can know, how much we can know, or what is computable.
-          Recently, I've been working on geometric and probabilistic aspects of quantum optimization (arXiv:2511.14628).
+          I'm currently completing an MSc at ETH Zürich after studying Electrical Engineering and
+          Computer Science at UC Berkeley, where I also minored in mathematics. My work has moved
+          through deterministic cyber-physical systems, machine learning for scientific imaging,
+          optimization, cryptography, and quantum information, in both research and software
+          engineering. These projects have taken place in university groups, at a national
+          laboratory, and in industry.
         </p>
-        <p>
-          Before ETH, I completed my Bachelor's in Electrical Engineering and Computer Science
-          (with a minor in mathematics) at UC Berkeley.
-        </p>
+
       </section>
 
       <!-- Quantum Publication tab -->
@@ -306,12 +358,11 @@
       >
         <h2>Quantum Publications Analytics</h2>
         <p>
-          Inspired by CSRankings (<a href="https://csrankings.org" target="_blank" rel="noopener">csrankings.org</a>) and the difficulty of combing through researchers and universities in search of a home graduate institution, I have started to put together a tool that uses publication and
-          conference data from OpenAlex to explore publication analytics in quantum research across institutions.
-        </p>
-        <p>
-          The goal is not to produce a leaderboard, but to give people
-          a way to more easily search through the data themselves. The project is very much still in the experimental phase, and comments are more than welcome.
+          While comparing graduate programmes, I found it difficult to see where different areas of
+          quantum research were concentrated. I built this experimental explorer from OpenAlex and
+          DBLP data so that publication activity can be examined by institution, venue, year, and
+          subfield. I do not treat the output as a ranking: coverage, affiliations, and author
+          disambiguation all remain imperfect.
         </p>
         <p>
           <a href="quantumpubs.html" target="_blank" rel="noopener">
@@ -326,9 +377,10 @@
         id="misc"
         data-tab-panel="misc"
       >
-        <h2>Miscellaneous</h2>
+        <h2>Personal</h2>
         <p>
-          Here's what I'm up to when I'm not doing research (boxes are links):
+          Away from research, I spend a fair amount of time outdoors. I have started collecting a few
+          longer accounts here.
         </p>
         <ul class="link-list">
           <li class="link-item">
@@ -344,7 +396,7 @@
     </main>
 
     <footer>
-      Updated December <span id=2025></span>. 
+      Updated September 2026.
     </footer>
   </div>
 
@@ -374,8 +426,6 @@
       });
     });
 
-    // Footer year
-    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 
   <script type="application/ld+json">
